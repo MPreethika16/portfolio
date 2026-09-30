@@ -1,143 +1,253 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
+import { Icons } from "@/components/icons";
+import { ArrowUpRight, Code, ExternalLink, Info } from "lucide-react";
 import Markdown from "react-markdown";
 
-function ProjectImage({ src, alt }: { src: string; alt: string }) {
-  const [imageError, setImageError] = useState(false);
-
-  if (!src || imageError) {
-    return <div className="w-full h-48 bg-muted" />;
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className="w-full h-48 object-cover"
-      onError={() => setImageError(true)}
-    />
-  );
-}
-
-interface Props {
+interface ProjectCardProps {
   title: string;
-  href?: string;
-  description: string;
+  fullTitle: string;
   dates: string;
-  tags: readonly string[];
-  link?: string;
+  shortDescription: string;
+  fullDescription: string;
+  technologies: readonly string[];
+  codeUrl: string;
+  demoUrl?: string;
   image?: string;
-  video?: string;
-  links?: readonly {
-    icon: React.ReactNode;
-    type: string;
-    href: string;
-  }[];
   className?: string;
 }
 
 export function ProjectCard({
   title,
-  href,
-  description,
+  fullTitle,
   dates,
-  tags,
-  link,
+  shortDescription,
+  fullDescription,
+  technologies,
+  codeUrl,
+  demoUrl,
   image,
-  video,
-  links,
   className,
-}: Props) {
+}: ProjectCardProps) {
+  const [dialogOpen, setDialogOpen] = useState(false);
+
   return (
-    <div
-      className={cn(
-        "flex flex-col h-full border border-border rounded-xl overflow-hidden hover:ring-2 cursor-pointer hover:ring-muted transition-all duration-200",
-        className
-      )}
-    >
-      <div className="relative shrink-0">
-        <Link
-          href={href || "#"}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
-        >
-          {video ? (
-            <video
-              src={video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-48 object-cover"
-            />
-          ) : image ? (
-            <ProjectImage src={image} alt={title} />
-          ) : (
-            <div className="w-full h-48 bg-muted" />
-          )}
-        </Link>
-        {links && links.length > 0 && (
-          <div className="absolute top-2 right-2 flex flex-wrap gap-2">
-            {links.map((link, idx) => (
-              <Link
-                href={link.href}
-                key={idx}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Badge
-                  className="flex items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
-                  variant="default"
-                >
-                  {link.icon}
-                  {link.type}
-                </Badge>
-              </Link>
-            ))}
-          </div>
+    <>
+      <div
+        onClick={() => setDialogOpen(true)}
+        className={cn(
+          "group flex flex-col h-full rounded-xl border border-border/80 bg-card hover:border-border hover:shadow-md transition-all duration-200 overflow-hidden cursor-pointer",
+          className
         )}
-      </div>
-      <div className="p-6 flex flex-col gap-3 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex flex-col gap-1">
-            <h3 className="font-semibold">{title}</h3>
-            <time className="text-xs text-muted-foreground">{dates}</time>
-          </div>
-          <Link
-            href={href || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-            aria-label={`Open ${title}`}
+      >
+        {/* Screenshot / Preview Area (180–200px) */}
+        <div className="relative h-44 sm:h-48 w-full bg-muted/30 overflow-hidden border-b border-border/60 shrink-0">
+          {image ? (
+            <img
+              src={image}
+              alt={title}
+              className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+              loading="lazy"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 p-4 text-center bg-muted/20">
+              <Code className="size-5 text-primary/70" />
+              <span className="text-xs font-semibold text-foreground/90">
+                {title}
+              </span>
+              <span className="text-[11px] text-muted-foreground max-w-[200px]">
+                Application preview
+              </span>
+            </div>
+          )}
+
+          {/* Quick info icon */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setDialogOpen(true);
+            }}
+            aria-label={`View details for ${title}`}
+            className="absolute top-2.5 right-2.5 size-7 rounded-lg bg-background/80 hover:bg-background backdrop-blur-xs border border-border/70 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors shadow-2xs cursor-pointer"
           >
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </Link>
+            <Info className="size-3.5" />
+          </button>
         </div>
-        <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-          <Markdown>{description}</Markdown>
-        </div>
-        {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-auto">
-            {tags.map((tag) => (
+
+        {/* Card Body */}
+        <div className="p-4 sm:p-5 flex flex-col gap-3 flex-1">
+          {/* Header: Title & Date */}
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-bold text-base sm:text-lg tracking-tight group-hover:text-primary transition-colors leading-snug">
+              {title}
+            </h3>
+            <span className="text-[11px] font-medium text-muted-foreground shrink-0 bg-muted/60 px-2 py-0.5 rounded-md tabular-nums">
+              {dates}
+            </span>
+          </div>
+
+          {/* Short 2-3 line concise description */}
+          <p className="text-xs sm:text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+            {shortDescription}
+          </p>
+
+          {/* Small Tech Stack Chips */}
+          <div className="flex flex-wrap gap-1 mt-auto pt-1">
+            {technologies.map((tech) => (
               <Badge
-                key={tag}
-                className="text-[11px] font-medium border border-border h-6 w-fit px-2"
+                key={tech}
                 variant="outline"
+                className="text-[10px] font-normal border-border/70 bg-muted/40 text-foreground/80 h-5 px-1.5 rounded-sm"
               >
-                {tag}
+                {tech}
               </Badge>
             ))}
           </div>
-        )}
+
+          {/* Action Buttons Row */}
+          <div
+            className="flex items-center gap-2 pt-2 border-t border-border/50"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {codeUrl && (
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs rounded-lg gap-1.5 px-2.5 font-medium hover:bg-muted"
+              >
+                <a
+                  href={codeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${title} Source Code on GitHub`}
+                >
+                  <Icons.github className="size-3.5" />
+                  Code
+                </a>
+              </Button>
+            )}
+
+            {demoUrl && (
+              <Button
+                asChild
+                size="sm"
+                className="h-7 text-xs rounded-lg gap-1.5 px-2.5 font-medium shadow-2xs"
+              >
+                <a
+                  href={demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${title} Live Demo on Vercel`}
+                >
+                  <ExternalLink className="size-3.5" />
+                  Live Demo
+                </a>
+              </Button>
+            )}
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setDialogOpen(true)}
+              className="h-7 text-xs text-muted-foreground hover:text-foreground ml-auto px-2 rounded-lg gap-1"
+            >
+              <span>Details</span>
+              <ArrowUpRight className="size-3" />
+            </Button>
+          </div>
+        </div>
       </div>
-    </div>
+
+      {/* Deeper Details Modal */}
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader className="gap-1">
+            <div className="flex items-center justify-between gap-2 pr-6">
+              <DialogTitle className="text-xl font-bold leading-tight">
+                {fullTitle}
+              </DialogTitle>
+            </div>
+            <DialogDescription className="text-xs text-muted-foreground">
+              {dates}
+            </DialogDescription>
+          </DialogHeader>
+
+          {image && (
+            <div className="w-full h-44 rounded-xl overflow-hidden border border-border/60 bg-muted/30">
+              <img
+                src={image}
+                alt={title}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          )}
+
+          <div className="prose prose-sm dark:prose-invert max-w-none text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <Markdown>{fullDescription}</Markdown>
+          </div>
+
+          <div className="flex flex-col gap-2 pt-2 border-t border-border/50">
+            <span className="text-xs font-semibold text-foreground/90 uppercase tracking-wider">
+              Technologies Used
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {technologies.map((tech) => (
+                <Badge
+                  key={tech}
+                  variant="outline"
+                  className="text-xs border-border bg-muted/30"
+                >
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-border/50">
+            {codeUrl && (
+              <Button asChild variant="outline" size="sm" className="gap-1.5">
+                <a
+                  href={codeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${title} Source Code`}
+                >
+                  <Icons.github className="size-3.5" />
+                  View Code
+                </a>
+              </Button>
+            )}
+            {demoUrl && (
+              <Button asChild size="sm" className="gap-1.5">
+                <a
+                  href={demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${title} Live Demo`}
+                >
+                  <ExternalLink className="size-3.5" />
+                  Open Live Demo
+                </a>
+              </Button>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

@@ -46,15 +46,23 @@ export default function Navbar() {
         {Object.entries(DATA.contact.social)
           .filter(([_, social]) => social.navbar)
           .map(([name, social], index) => {
-            const isExternal = social.url.startsWith("http");
+            const isPlaceholder =
+              social.url.includes("PLACEHOLDER") || social.url === "#";
+            const effectiveHref = isPlaceholder ? "/#contact" : social.url;
+            const isExternal =
+              !isPlaceholder &&
+              (social.url.startsWith("http://") ||
+                social.url.startsWith("https://") ||
+                social.url.startsWith("mailto:"));
             const IconComponent = social.icon;
             return (
               <Tooltip key={`social-${name}-${index}`}>
                 <TooltipTrigger asChild>
                   <a
-                    href={social.url}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    href={effectiveHref}
+                    target={isExternal && !social.url.startsWith("mailto:") ? "_blank" : undefined}
+                    rel={isExternal && !social.url.startsWith("mailto:") ? "noopener noreferrer" : undefined}
+                    aria-label={name}
                   >
                     <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
                       <IconComponent className="size-full rounded-sm overflow-hidden object-contain" />
@@ -66,7 +74,7 @@ export default function Navbar() {
                   sideOffset={8}
                   className="rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]"
                 >
-                  <p>{name}</p>
+                  <p>{isPlaceholder ? `${name} [Pending URL]` : name}</p>
                   <TooltipArrow className="fill-primary" />
                 </TooltipContent>
               </Tooltip>

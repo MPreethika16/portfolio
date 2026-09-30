@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,8 +16,16 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
 
   if (!src || imageError) {
+    const initials = alt
+      .split(" ")
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
     return (
-      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center font-bold text-xs text-muted-foreground">
+        {initials || "EX"}
+      </div>
     );
   }
 
@@ -32,20 +41,33 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 
 export default function WorkSection() {
   return (
-    <Accordion type="single" collapsible className="w-full grid gap-6">
+    <Accordion type="single" collapsible defaultValue={DATA.work[0]?.company} className="w-full grid gap-4">
       {DATA.work.map((work) => (
         <AccordionItem
           key={work.company}
           value={work.company}
-          className="w-full border-b-0 grid gap-2"
+          className="w-full border rounded-xl p-4 bg-card/60 hover:bg-card transition-colors grid gap-2"
         >
           <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
             <div className="flex items-center gap-x-3 justify-between w-full text-left">
               <div className="flex items-center gap-x-3 flex-1 min-w-0">
                 <LogoImage src={work.logoUrl} alt={work.company} />
-                <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
-                  <div className="font-semibold leading-none flex items-center gap-2">
-                    {work.company}
+                <div className="flex-1 min-w-0 gap-1 flex flex-col">
+                  <div className="font-semibold leading-none flex items-center gap-2 flex-wrap">
+                    <span>{work.company}</span>
+                    {work.badges && work.badges.length > 0 && (
+                      <div className="flex gap-1">
+                        {work.badges.map((b) => (
+                          <Badge
+                            key={b}
+                            variant="secondary"
+                            className="text-[10px] py-0 px-1.5 h-4 font-normal"
+                          >
+                            {b}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
                     <span className="relative inline-flex items-center w-3.5 h-3.5">
                       <ChevronRight
                         className={cn(
@@ -64,8 +86,8 @@ export default function WorkSection() {
                       />
                     </span>
                   </div>
-                  <div className="font-sans text-sm text-muted-foreground">
-                    {work.title}
+                  <div className="font-sans text-xs text-muted-foreground">
+                    {work.title} &bull; {work.location}
                   </div>
                 </div>
               </div>
@@ -76,7 +98,7 @@ export default function WorkSection() {
               </div>
             </div>
           </AccordionTrigger>
-          <AccordionContent className="p-0 ml-13 text-xs sm:text-sm text-muted-foreground">
+          <AccordionContent className="p-0 pt-2 ml-11 md:ml-13 text-xs sm:text-sm text-muted-foreground leading-relaxed">
             {work.description}
           </AccordionContent>
         </AccordionItem>
@@ -84,4 +106,3 @@ export default function WorkSection() {
     </Accordion>
   );
 }
-

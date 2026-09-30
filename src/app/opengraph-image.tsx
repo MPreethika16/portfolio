@@ -123,7 +123,7 @@ export default async function Image() {
                                 </div>
                             )}
                             <div style={styles.mainContainer}>
-                                <div style={styles.title}>{DATA.name}</div>
+                                <div style={styles.title}>{DATA.displayName || DATA.name}</div>
                                 {DATA.description && (
                                     <div style={styles.description}>{DATA.description}</div>
                                 )}
