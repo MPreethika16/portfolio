@@ -39,7 +39,7 @@ export default function ProjectsSection() {
                 shortDescription={project.shortDescription}
                 fullDescription={project.fullDescription}
                 technologies={project.technologies}
-                codeUrl={project.codeUrl}
+                codeUrl={project.codeUrl ?? ""}
                 demoUrl={project.demoUrl}
                 image={project.image}
               />

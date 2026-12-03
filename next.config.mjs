@@ -1,8 +1,16 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import { withContentCollections } from "@content-collections/next";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  outputFileTracingRoot: __dirname,
+  turbopack: {
+    root: __dirname,
+  },
   async headers() {
     return [
       {

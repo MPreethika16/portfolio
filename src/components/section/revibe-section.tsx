@@ -71,7 +71,7 @@ export default function RevibeSection() {
                 Current Stage & Focus
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {revibe.currentFocus.map((focus, idx) => (
+                {(revibe.chips ?? []).map((focus, idx) => (
                   <div
                     key={idx}
                     className="border border-border/70 bg-background/50 rounded-xl p-3 flex items-start gap-2.5 text-xs text-foreground/90 font-medium"
