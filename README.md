@@ -1,47 +1,46 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# Preethika Manepally — Portfolio
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+Personal portfolio website for **Preethika Manepally** — AI Engineer & Product Builder (`B.Tech CSE (AI & ML)`).
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+Built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Content Collections (MDX)** in a **Gallery Sage & Copper** editorial design system.
 
-# Features
+## Highlights
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+- **Engineer / Product Lens Switcher**: Toggle between engineering architecture and product ownership perspectives across the hero, background, experience, projects, and capabilities index.
+- **Featured Projects**:
+  - **Prep Manager** — Visual AI compliance agent powered by Gemini Vision and Zod-validated evidence ([Live](https://cube26-prp-0070-mpreethika16.vercel.app/) · [Code](https://github.com/MPreethika16/cube26-prp-0070-mpreethika16))
+  - **TutorFlow AI** — LangGraph multi-modal assessment platform with pgvector semantic retrieval and teacher-in-the-loop review ([Code](https://github.com/MPreethika16/tutorflow-ai))
+  - **Second Brain** — Personal knowledge manager with user-isolated RAG, Supabase Auth, and PostgreSQL RLS ([Live](https://second-brain-six-theta.vercel.app/) · [Code](https://github.com/MPreethika16/second_brain))
+  - **CounselWeb** — Data-driven college counselling and rank-based recommendation platform ([Live](https://counsel-web-nu.vercel.app/) · [Code](https://github.com/MPreethika16/CounselWeb))
+- **Building ReVibe**: Problem-discovery story and Cyient Foundation & ICT Academy Pitch Fest 2026 Grand Finale Top 5 milestone.
+- **Direct Contact**: Integrated `/api/contact` route with Web3Forms email delivery and direct WhatsApp messaging.
+- **Blog**: MDX technical notes at `/blog`.
 
-# Getting Started Locally
+## Local Setup
 
-1. Clone this repository to your local machine:
+```bash
+git clone https://github.com/MPreethika16/portfolio.git
+cd portfolio
+pnpm install
+```
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
+Copy `.env.example` to `.env.local` if you want silent background email/WhatsApp delivery for the contact form:
 
-2. Move to the cloned directory
+```bash
+cp .env.example .env.local
+```
 
-   ```bash
-   cd portfolio
-   ```
+Run the development server:
 
-3. Install dependencies:
+```bash
+pnpm dev
+```
 
-   ```bash
-   pnpm install
-   ```
+Open [http://localhost:3000](http://localhost:3000).
 
-4. Start the local Server:
+## Connect
 
-   ```bash
-   pnpm dev
-   ```
-
-5. Open the [Config file](./src/data/resume.tsx) and make changes
-
-# License
-
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+- **Email**: [manepallypreethika@gmail.com](mailto:manepallypreethika@gmail.com)
+- **GitHub**: [github.com/MPreethika16](https://github.com/MPreethika16)
+- **LinkedIn**: [linkedin.com/in/preethika-manepally](https://www.linkedin.com/in/preethika-manepally/)
+- **LeetCode**: [leetcode.com/u/manepallypreethika](https://leetcode.com/u/manepallypreethika/)
